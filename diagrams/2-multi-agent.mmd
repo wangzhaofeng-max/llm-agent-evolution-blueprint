@@ -1,0 +1,44 @@
+flowchart TB
+    classDef human fill:#f5f5f5,stroke:#525252,color:#000
+    classDef tier1 fill:#fed7aa,stroke:#9a3412,color:#000
+    classDef tier2 fill:#dbeafe,stroke:#1e40af,color:#000
+    classDef infra fill:#bbf7d0,stroke:#166534,color:#000
+    classDef wiki fill:#fef08a,stroke:#854d0e,color:#000
+
+    HUMAN["人类<br/>策划 / 验收"]:::human
+
+    subgraph T1["第 1 层 · 主 Agent (策略级 · 4 个)"]
+        direction LR
+        A1["主 Agent A<br/>架构调研"]:::tier1
+        A2["主 Agent B<br/>代码评审"]:::tier1
+        A3["主 Agent C<br/>文档撰写"]:::tier1
+        A4["主 Agent D<br/>测试集成"]:::tier1
+    end
+
+    subgraph T2["第 2 层 · 子 Agent 池 (执行级 · 68 个)"]
+        direction LR
+        S1["fetch &amp;<br/>grep"]:::tier2
+        S2["代码图谱<br/>分析"]:::tier2
+        S3["diff &amp;<br/>report"]:::tier2
+        S4["test &amp;<br/>verify"]:::tier2
+        Sn["...更多<br/>~17 / 主"]:::tier2
+    end
+
+    subgraph INFRA["协作基础设施"]
+        direction LR
+        REGISTRY["Session Registry v2<br/>PPID-based key<br/>handoff 双向绑定"]:::infra
+        HANDOFF["跨 Session<br/>Handoff (19 次)"]:::infra
+        NOTIFY["双通道通知<br/>群卡片 + 私聊推送"]:::infra
+    end
+
+    WIKI[("LLM Wiki<br/>知识沉淀")]:::wiki
+
+    HUMAN -->|task| T1
+    A1 --> S1 & S2
+    A2 --> S2 & S3
+    A3 --> S3 & S4
+    A4 --> S4 & Sn
+    T2 -->|results aggregate| T1
+    T1 --> INFRA
+    INFRA --> WIKI
+    INFRA -->|进度同步| HUMAN

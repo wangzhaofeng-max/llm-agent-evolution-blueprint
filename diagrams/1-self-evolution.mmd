@@ -1,0 +1,45 @@
+flowchart TB
+    classDef l1 fill:#dbeafe,stroke:#1e40af,color:#000
+    classDef l2 fill:#fed7aa,stroke:#9a3412,color:#000
+    classDef l3 fill:#bbf7d0,stroke:#166534,color:#000
+    classDef wiki fill:#fef08a,stroke:#854d0e,color:#000
+    classDef ext fill:#f5f5f5,stroke:#525252,color:#000
+
+    HUMAN["人类<br/>curate sources<br/>ask &amp; guide"]:::ext
+
+    subgraph CORE[" "]
+        direction LR
+
+        subgraph L1["主动学习层"]
+            direction TB
+            DE_TRIG["cron daily 触发"]:::l1
+            DE_SRC["新进 sources<br/>外部资料 / 内部文档"]:::l1
+            DE_GEN["entity 创建 / 更新<br/>跨页关联生成"]:::l1
+            DE_TRIG --> DE_SRC --> DE_GEN
+        end
+
+        subgraph L2["被动反思层"]
+            direction TB
+            STOP["Stop hook<br/>会话结束触发"]:::l2
+            QUEUE["reflection-queue<br/>分析纠正信号"]:::l2
+            FB["feedback memory<br/>自动沉淀"]:::l2
+            STOP --> QUEUE --> FB
+        end
+
+        subgraph L3["预防召回层"]
+            direction TB
+            UPS["UserPromptSubmit hook<br/>新任务进入"]:::l3
+            RECALL["memory-recall<br/>按上下文匹配教训"]:::l3
+            INJECT["教训自动注入<br/>到当前 prompt"]:::l3
+            UPS --> RECALL --> INJECT
+        end
+
+        WIKI[("LLM Wiki<br/>3618 文件 / 41 MB<br/>50+ entity / 30+ synthesis<br/>1132 events / 19 handoffs")]:::wiki
+    end
+
+    HUMAN -->|"sources"| L1
+    HUMAN -->|"feedback"| L2
+    DE_GEN -.写入.-> WIKI
+    FB -.写入.-> WIKI
+    WIKI -.读取.-> RECALL
+    INJECT --> NEXT["下一次 Agent 任务<br/>避免重犯 + 持续进化"]:::ext

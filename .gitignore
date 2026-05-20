@@ -1,0 +1,17 @@
+# macOS / Windows / Linux artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Node (in case you re-render mermaid locally)
+node_modules/
+package-lock.json
+
+# Puppeteer config (only needed locally to render mmd)
+puppeteer-config.json

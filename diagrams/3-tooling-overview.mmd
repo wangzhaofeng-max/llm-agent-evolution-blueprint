@@ -1,0 +1,50 @@
+flowchart LR
+    classDef agent fill:#fef3c7,stroke:#92400e,color:#000
+    classDef pipe fill:#dbeafe,stroke:#1e40af,color:#000
+    classDef mcp fill:#fed7aa,stroke:#9a3412,color:#000
+    classDef skill fill:#bbf7d0,stroke:#166534,color:#000
+    classDef out fill:#f5f5f5,stroke:#525252,color:#000
+
+    AGENT["Agent IDE / CLI<br/>Claude Code · OpenCode"]:::agent
+
+    subgraph PIPE["全自动开发管线 · 22 Skill / 9 环节"]
+        direction TB
+        P1["需求表清洗"]:::pipe
+        P2["协议栈配置生成"]:::pipe
+        P3["代码补齐"]:::pipe
+        P4["测试用例生成"]:::pipe
+        P5["编译 / 调试"]:::pipe
+        P6["静态扫描 + AI 修复"]:::pipe
+        P7["日志聚类"]:::pipe
+        P8["提交校验"]:::pipe
+        P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8
+    end
+
+    subgraph MCP["MCP Server · 6 个 / 36+ 工具"]
+        direction TB
+        M1["ECU 诊断<br/>13 工具"]:::mcp
+        M2["编译部署<br/>5 工具"]:::mcp
+        M3["网络抓包<br/>3 工具"]:::mcp
+        M4["ADB 工具<br/>5 工具"]:::mcp
+        M5["Bugreport 分析<br/>6 工具"]:::mcp
+        M6["MCU Shell<br/>4 工具"]:::mcp
+    end
+
+    subgraph SKILL["通用 Skill · 7+"]
+        direction TB
+        K1["UDS 响应解析"]:::skill
+        K2["代码评审"]:::skill
+        K3["流程图生成"]:::skill
+        K4["多 Agent PK"]:::skill
+        K5["DID 自动化测试"]:::skill
+        K6["浏览器自动化"]:::skill
+    end
+
+    OUT["产出 · 量化<br/>5 项目变种 / 1400+ commit<br/>110000+ 代码图谱边<br/>5 分钟需求-刷写"]:::out
+
+    AGENT --> PIPE
+    AGENT --> MCP
+    AGENT --> SKILL
+    PIPE --> OUT
+    MCP --> OUT
+    SKILL --> OUT
